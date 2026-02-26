@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastel Shop</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ffeef5,#e6f7ff);
+    text-align:center;
+}
+
+.container{
+    padding:20px;
+}
+
+.logo{
+    margin-top:20px;
+    font-size:28px;
+    font-weight:bold;
+    color:#555;
+}
+
+.status{
+    margin:15px auto;
+    padding:10px;
+    width:90%;
+    max-width:400px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+.open{
+    background:#caffbf;
+    color:#2d6a4f;
+}
+
+.closed{
+    background:#ffadad;
+    color:#7f1d1d;
+}
+
+.card{
+    background:white;
+    margin:20px auto;
+    padding:20px;
+    width:90%;
+    max-width:400px;
+    border-radius:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.price-box{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+}
+
+.price{
+    flex:1;
+    padding:20px;
+    border-radius:20px;
+    font-size:22px;
+    font-weight:bold;
+    color:white;
+}
+
+.yellow{
+    background:linear-gradient(45deg,#ffd6a5,#ffb4a2);
+}
+
+.blue{
+    background:linear-gradient(45deg,#a0e7e5,#b4f8c8);
+}
+
+.button-group{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+.btn{
+    padding:12px 20px;
+    border:none;
+    border-radius:30px;
+    font-size:15px;
+    cursor:pointer;
+    text-decoration:none;
+    color:white;
+}
+
+.fb{
+    background:#1877f2;
+}
+
+.line{
+    background:#06c755;
+}
+
+.footer{
+    margin-top:30px;
+    color:#777;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">🌸 My Pastel Shop 🌸</div>
+
+<div id="storeStatus" class="status"></div>
+
+<div class="card">
+    <h3>💰 ราคา</h3>
+    <div class="price-box">
+        <div class="price yellow">89 บาท<br>Ads</div>
+        <div class="price blue">45 บาท<br>รีวิว</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>📌 เกี่ยวกับร้าน</h3>
+    <p>เปิดทุกวัน 10:00 - 22:00</p>
+
+    <div class="button-group">
+        <!-- ใส่ลิงก์ Facebook ตรงนี้ -->
+        <a href="https://facebook.com/ใส่ชื่อเพจ" class="btn fb" target="_blank">Facebook</a>
+
+        <!-- ใส่ลิงก์ LINE ตรงนี้ -->
+        <a href="https://line.me/ti/p/~ไอดีไลน์" class="btn line" target="_blank">LINE</a>
+    </div>
+</div>
+
+<div class="footer">
+© 2026 My Shop
+</div>
+
+</div>
+
+<script>
+// ตั้งเวลาเปิด - ปิดร้าน (แก้ตรงนี้ได้)
+let openHour = 10;   // เปิด 10:00
+let closeHour = 22;  // ปิด 22:00
+
+let now = new Date();
+let currentHour = now.getHours();
+
+let statusDiv = document.getElementById("storeStatus");
+
+if(currentHour >= openHour && currentHour < closeHour){
+    statusDiv.innerHTML = "🟢 ตอนนี้ร้านเปิดอยู่";
+    statusDiv.classList.add("open");
+}else{
+    statusDiv.innerHTML = "🔴 ตอนนี้ร้านปิด";
+    statusDiv.classList.add("closed");
+}
+</script>
+
+</body>
+  </html>
